@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krasi portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1033;--deep:#060a22;--panel:#131c4d;--line:#26317a;--ink:#eef1ff;--mute:#aab3e2;--acc:#ff6b4a;--teal:#3fd0c0;--sand:#f2c96b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Audiowide,"Exo 2",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:24px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(6,10,34,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav b{font-family:Audiowide,sans-serif;font-weight:400;font-size:20px;margin-right:auto;color:var(--ink);text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 2px}
+nav a:hover{color:var(--sand)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(88vh,760px)}
+.hero p{font-size:19px;color:var(--mute);max-width:46ch;margin:18px 0 30px}
+.hero .hi{color:var(--sand);font-weight:600;font-size:18px;margin:0 0 14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--deep);background:var(--acc);border:2px solid var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.1)}
+.hint{font-size:14px;color:var(--mute);margin-top:22px}
+.scene{width:100%;height:auto;display:block;cursor:crosshair}
+
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);margin-bottom:28px}
+.shots{display:grid;gap:12px;align-content:start}
+.flip>.shots{order:-1}
+.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.shots img[src*=lc-]{image-rendering:pixelated}
+.shots div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column}
+.viz{margin:0 0 20px;border-radius:14px;overflow:hidden;background:var(--deep);border:1px solid var(--line)}
+.viz svg,.viz img{display:block;width:100%;height:auto}
+.viz.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.viz.pair img{background:#fff;height:100%;object-fit:contain}
+.viz figcaption{font-size:13px;color:var(--mute);padding:8px 12px;background:var(--deep);grid-column:1/-1}
+.viz text{font-family:"Exo 2",system-ui,sans-serif;fill:var(--ink)}
+.viz .m{fill:var(--mute)}.viz .s{fill:var(--sand)}.viz .k{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.viz .ar{stroke:var(--acc);stroke-width:3;fill:none;marker-end:url(#arr)}
+.top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.top svg{flex:none;width:64px;height:64px}
+.top small{display:block;color:var(--sand);font-weight:600;font-size:14px;margin-top:6px}
+.one{font-size:18px;margin:0 0 14px}
+dl{margin:0 0 16px;display:grid;gap:10px}
+dt{font-weight:700;color:var(--teal);font-size:14px}
+dd{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 16px;padding:0;list-style:none}
+.tags li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--deep);border:1px solid var(--line)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a,.links span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.links a{background:var(--acc);color:var(--deep)}
+.links a.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.links span{color:var(--mute);border:2px dashed var(--line)}
+
+.side{background:var(--deep)}
+.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.log a{display:block;text-decoration:none;color:var(--ink);padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.log a:hover{border-color:var(--teal)}
+.log b{display:block;font-size:18px}
+.log span{display:block;color:var(--mute);font-size:15px;margin:6px 0 10px}
+.log i{font-style:normal;font-size:13px;font-weight:700;color:var(--sand)}
+
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.stack div{padding:22px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.stack h3{font-size:18px;color:var(--sand);margin-bottom:14px}
+.stack .tags{margin:0}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:linear-gradient(120deg,#1a2a7a,#0f1850);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,48px)}
+.contact p{color:var(--mute);margin:10px 0 0;max-width:52ch}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line);background:var(--deep)}
+
+@media(max-width:860px){.hero,.feat,.contact{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.scene{max-width:560px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float,.flame,.bob{animation:none!important}}
+.float{animation:bob 6s ease-in-out infinite}
+.bob{animation:bob 4s ease-in-out -1.5s infinite}
+#hen,#leg{cursor:pointer;transform-box:fill-box;transform-origin:center}
+#hen:focus,#leg:focus{outline:none}
+#hen:focus-visible path:nth-of-type(3),#hen:hover path:nth-of-type(3){stroke:var(--sand);stroke-width:3}
+#leg #steam path{transform-box:fill-box;transform-origin:bottom}
+.flame{animation:fl .35s ease-in-out infinite alternate;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes fl{to{opacity:.55}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6b4a"/></marker></defs></svg>
+
+<header>
+<nav aria-label="Main"><div class="wrap">
+<b>KRASI</b>
+<a href="#missions">Missions</a>
+<a href="#log">Mission log</a>
+<a href="#loadout">Loadout</a>
+<a href="#contact">Contact</a>
+</div></nav>
+</header>
+
+<main>
+<section class="band"><div class="wrap hero">
+<div>
+<p class="hi">Software developer · Bulgaria</p>
+<h1>Hi, I'm Krasi.</h1>
+<p>I build software that lives inside other worlds: Minecraft mods, game companions, desktop agents and the servers behind them. Mostly Java, Python and C#, with a habit of turning grind into code.</p>
+<div class="btns">
+<a class="btn" href="#missions">View missions</a>
+<a class="btn ghost" href="https://github.com/krasi318">GitHub</a>
+</div>
+</div>
+
+<svg class="scene" id="scene" viewBox="0 0 600 520" role="img" aria-label="Illustration of a small spaceship flying past a ringed planet and a moon">
+<defs>
+<radialGradient id="pl" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a6b"/><stop offset="1" stop-color="#b8325a"/></radialGradient>
+<radialGradient id="mn" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#8ff0e3"/><stop offset="1" stop-color="#1f7e93"/></radialGradient>
+<radialGradient id="neb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3b4fd8" stop-opacity=".55"/><stop offset="1" stop-color="#3b4fd8" stop-opacity="0"/></radialGradient>
+<linearGradient id="hull" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f6ff"/><stop offset="1" stop-color="#9aa6d8"/></linearGradient>
+<clipPath id="pc"><circle cx="390" cy="300" r="150"/></clipPath>
+</defs>
+<ellipse cx="330" cy="260" rx="290" ry="230" fill="url(#neb)"/>
+<!-- planet -->
+<ellipse cx="390" cy="300" rx="250" ry="56" fill="none" stroke="#b8923f" stroke-width="10" transform="rotate(-14 390 300)"/>
+<circle cx="390" cy="300" r="150" fill="url(#pl)"/>
+<g clip-path="url(#pc)" opacity=".9">
+<path d="M230 250 C320 230 420 270 560 235 L560 262 C430 300 320 262 230 282Z" fill="#e25a5f"/>
+<path d="M230 330 C330 305 440 350 560 318 L560 340 C440 375 320 335 230 352Z" fill="#ffb07a" opacity=".7"/>
+<circle cx="450" cy="360" r="160" fill="#4a0f3a" opacity=".35"/>
+<circle cx="340" cy="230" r="16" fill="#ffc29a" opacity=".6"/>
+<circle cx="410" cy="395" r="10" fill="#a12a50" opacity=".7"/>
+</g>
+<path d="M140 300 A250 56 0 0 0 640 300" fill="none" stroke="#f2c96b" stroke-width="10" transform="rotate(-14 390 300)"/>
+<!-- moon -->
+<circle cx="120" cy="110" r="46" fill="url(#mn)"/>
+<circle cx="104" cy="98" r="9" fill="#1f7e93" opacity=".5"/>
+<circle cx="135" cy="128" r="6" fill="#1f7e93" opacity=".5"/>
+<!-- asteroid -->
+<path d="M262 64 l18 -6 l14 10 l-2 18 l-16 8 l-16 -8z" fill="#7d86b8"/>
+<path d="M280 58 l14 10 l-2 18 l-16 8z" fill="#5a628f"/>
+<!-- chicken: click it -->
+<g transform="translate(484 92) scale(1.3)">
+<g id="hen" class="bob" role="button" tabindex="0" aria-label="A chicken floating in space. Activate to make the ship cook it.">
+<ellipse cx="0" cy="58" rx="30" ry="6" fill="#060a22" opacity=".35"/>
+<path d="M-10 36 l-4 14 m4 -14 l2 14 M8 36 l-2 14 m2 -14 l6 13" stroke="#ff9a3c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M-30 6 C-34 -14 -18 -26 0 -22 C14 -36 34 -30 34 -10 C40 10 30 36 4 38 C-20 40 -30 26 -30 6Z" fill="#fbfbff"/>
+<path d="M-30 6 C-30 26 -20 40 4 38 C26 36 36 18 34 4 C24 24 -6 30 -30 6Z" fill="#d9ddf2"/>
+<path d="M-34 -2 l-12 -8 l4 12 l-10 2 l14 8z" fill="#eef0fb"/>
+<path d="M-12 4 C-4 -6 14 -4 16 8 C10 18 -6 18 -12 4Z" fill="#e4e7f6"/>
+<path d="M18 -30 c2 -8 8 -9 9 -2 c3 -7 9 -5 8 2 c4 -3 7 1 4 5 l-18 3z" fill="#ff4d5e"/>
+<path d="M32 -14 l14 4 l-13 6z" fill="#ffb02e"/>
+<path d="M30 -4 c3 5 2 10 -3 10 c-3 -4 -2 -8 3 -10z" fill="#ff4d5e"/>
+<circle cx="24" cy="-14" r="3.6" fill="#10142e"/>
+<circle cx="25.2" cy="-15.2" r="1.2" fill="#fff"/>
+</g>
+<g id="leg" opacity="0" pointer-events="none" role="button" tabindex="-1" aria-label="A cooked chicken leg. Activate to bring the chicken back.">
+<path d="M10 -6 l26 -26" stroke="#f4ead8" stroke-width="9" stroke-linecap="round"/>
+<circle cx="33" cy="-37" r="7" fill="#f4ead8"/><circle cx="41" cy="-29" r="7" fill="#f4ead8"/>
+<circle cx="35" cy="-35" r="4" fill="#fffaf0"/>
+<path d="M-26 22 C-40 4 -28 -24 -4 -24 C14 -24 22 -10 16 4 C10 18 -6 32 -26 22Z" fill="#b5612a"/>
+<path d="M-26 22 C-12 28 6 20 16 4 C14 18 -2 34 -26 22Z" fill="#7d3b17"/>
+<path d="M-18 -8 C-12 -18 0 -20 6 -16" stroke="#f0a35e" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M-20 6 l4 -3 M-8 10 l4 -3 M-10 -4 l4 -3" stroke="#8c4419" stroke-width="2.5" stroke-linecap="round"/>
+<g id="steam" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7">
+<path d="M-14 -30 c-6 -8 6 -12 0 -22"/><path d="M0 -34 c-6 -8 6 -12 0 -22"/><path d="M-26 -24 c-6 -8 6 -12 0 -20"/>
+</g>
+</g>
+<g id="fx"></g>
+</g>
+<!-- ship -->
+<g class="float" id="ship">
+<g id="aim" transform="translate(150 360) rotate(-24)">
+<path class="flame" d="M-58 -10 L-96 0 L-58 10 Z" fill="#ffb547"/>
+<path class="flame" d="M-58 -5 L-78 0 L-58 5 Z" fill="#fff3c4"/>
+<path d="M-20 -14 L-44 -40 L-30 -40 L4 -14Z" fill="#ff6b4a"/>
+<path d="M-20 14 L-44 40 L-30 40 L4 14Z" fill="#c7442c"/>
+<path d="M-60 -16 C-20 -24 40 -20 70 0 C40 20 -20 24 -60 16Z" fill="url(#hull)"/>
+<path d="M-60 4 C-20 12 40 10 70 0 C40 20 -20 24 -60 16Z" fill="#7c88c4"/>
+<ellipse cx="20" cy="-4" rx="20" ry="9" fill="#3fd0c0"/>
+<ellipse cx="24" cy="-7" rx="8" ry="3" fill="#d9fffa"/>
+</g>
+</g>
+<g id="shots"></g>
+</svg>
+</div></section>
+
+<section class="band" id="missions"><div class="wrap">
+<h2>Missions</h2>
+<p class="lead">Projects I'm proudest of, each with what it does, how it works and where to find it.</p>
+
+<article class="feat">
+<div>
+<div class="top">
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#3fd0c0"/><path d="M8 28h48v8H8z" fill="#2a9a8f"/><rect x="18" y="14" width="10" height="10" fill="#5fa04e"/><rect x="34" y="40" width="12" height="10" fill="#7a5532"/><circle cx="40" cy="40" r="26" fill="#0a1033" opacity=".25"/></svg>
+<div><h3>LinguaCraft</h3><small>Featured · v1.0.0 released Dec 2026</small></div>
+</div>
+<p class="one">A Minecraft mod that teaches you a language while you play.</p>
+<dl>
+<dt>The idea</dt><dd>Every block, item and mob shows its name in the language you're learning. The mod remembers each word you meet and builds your personal dictionary as you play.</dd>
+<dt>What I built</dt><dd>Bilingual tooltips and a look-at panel, a searchable dictionary where you unlock words by typing them, multiple choice for Japanese, Chinese and Korean, a chat quiz that brings wrong answers back more often, and hide/reverse practice modes.</dd>
+<dt>Engineering</dt><dd>Client-side Fabric mod in Java 25 for Minecraft 26.3, so it works on any server. Works with every language Minecraft ships (100+), has integrations for Jade, Mod Menu and Cloth Config, plus automated client game tests.</dd>
+</dl>
+<ul class="tags"><li>Java</li><li>Fabric</li><li>Gradle</li><li>Game tests</li></ul>
+<div class="links">
+<a href="https://github.com/krasi318/LinguaCraft/releases">Download</a>
+<a class="alt" href="https://github.com/krasi318/LinguaCraft">Source</a>
+</div>
+</div>
+<div class="shots">
+<img src="img/lc-dictionary.png" alt="LinguaCraft dictionary screen in German, showing an unlocked word with notes" width="854" height="480">
+<div>
+<img src="img/lc-tooltip.png" alt="Item tooltip showing Oak Log and the German Eichenstamm" width="854" height="480" loading="lazy">
+<img src="img/lc-look-at-panel.png" alt="Look-at panel showing Pig and Schwein above a pig" width="854" height="480" loading="lazy">
+</div>
+</div>
+</article>
+
+<article class="feat flip">
+<div>
+<div class="top">
+<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="34" rx="31" ry="8" fill="none" stroke="#3fd0c0" stroke-width="3" transform="rotate(-15 32 34)"/><circle cx="32" cy="32" r="22" fill="#ff8fb1"/><path d="M12 26c12-4 28 2 40-3v6c-12 5-28-1-40 3z" fill="#d9577f"/><circle cx="40" cy="40" r="22" fill="#0a1033" opacity=".25"/></svg>
+<div><h3>Wardrobe</h3><small>Team of 6 · Conquerors · university project</small></div>
+</div>
+<p class="one">An online clothing store with a full shop for customers and an admin panel for running the business.</p>
+<dl>
+<dt>The product</dt><dd>Accounts, product browsing with filters by category, price and tags, a shopping cart and checkout. Admins manage products, discounts and orders, and see an income summary.</dd>
+<dt>My part</dt><dd>The admin side: the monthly revenue report, the discounts panel, admin page design and order search by username. Also the product filters, the account page where users edit their details, the orders page, a cart total fix, plus the project's documentation, charts, lean canvas and presentation.</dd>
+<dt>Engineering</dt><dd>Spring Boot 3 with Spring Security and JPA on MySQL, Thymeleaf pages built on the CozaStore template, Gradle builds, and Git with six people committing to one repo.</dd>
+</dl>
+<ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>MySQL</li><li>Thymeleaf</li><li>Teamwork</li></ul>
+<div class="links">
+<a href="https://github.com/conquerors-online-store-education-task/wardrobe">Source</a>
+<a class="alt" href="https://github.com/conquerors-online-store-education-task/wardrobe/blob/main/docs/Documentation.md">Documentation</a>
+</div>
+</div>
+<div class="shots">
+<img src="img/wr-shop.jpg" alt="Wardrobe shop page with a grid of jackets" width="1100" height="572" loading="lazy">
+<div>
+<img src="img/wr-revenue.jpg" alt="Admin monthly revenue report with income summary, pie chart and orders table" width="900" height="529" loading="lazy">
+<img src="img/wr-product.jpg" alt="Product page for a black jacket with size picker and add to cart" width="900" height="450" loading="lazy">
+</div>
+</div>
+</article>
+
+<div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band side" id="log"><div class="wrap">
+<h2>Mission log</h2>
+<p class="lead">Smaller projects, school work and experiments along the way.</p>
+<div class="log" id="side"></div>
+</div></section>
+
+<section class="band" id="loadout"><div class="wrap">
+<h2>Loadout</h2>
+<p class="lead">Tools I've shipped real projects with. Each mission above shows them in use.</p>
+<div class="stack" id="stack"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+<div>
+<h2>Open a channel</h2>
+<p>Have a role, a project or an idea? The fastest way to reach me right now is through GitHub.</p>
+</div>
+<div class="btns">
+<a class="btn" href="https://github.com/krasi318">github.com/krasi318</a>
+</div>
+</div></section>
+</main>
+
+<footer>Built by Krasi · Bulgaria</footer>
+
+<script>
+{
+const planet=(a,b,ring)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ring?`<ellipse cx="32" cy="34" rx="31" ry="8" fill="none" stroke="${ring}" stroke-width="3" transform="rotate(-15 32 34)"/>`:''}<circle cx="32" cy="32" r="22" fill="${a}"/><path d="M12 26c12-4 28 2 40-3v6c-12 5-28-1-40 3z" fill="${b}"/><circle cx="40" cy="40" r="22" fill="#0a1033" opacity=".25"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const box=(x,y,w,h,t,s)=>`<rect class="k" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/><text x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" font-size="21" font-weight="700">${t}</text><text class="m" x="${x+w/2}" y="${y+h/2+22}" text-anchor="middle" font-size="17">${s}</text>`;
+const viz={
+parensight:`<figure class="viz"><svg viewBox="0 0 600 230" role="img" aria-label="Diagram: the child PC agent and the parent dashboard both talk to the Flask server">
+${box(12,70,160,90,'Child PC','C# agent')}${box(220,70,160,90,'Server','Flask + PostgreSQL')}${box(428,70,160,90,'Parent','React dashboard')}
+<path class="ar" d="M176 100 H214"/><path class="ar" d="M216 132 H178"/><path class="ar" d="M424 100 H386"/><path class="ar" d="M384 132 H422"/>
+<text class="s" x="196" y="40" text-anchor="middle" font-size="18">polls every 5 s</text><text class="s" x="196" y="200" text-anchor="middle" font-size="18">screenshots, apps</text>
+<text class="s" x="404" y="40" text-anchor="middle" font-size="18">commands</text><text class="s" x="404" y="200" text-anchor="middle" font-size="18">live status</text>
+</svg><figcaption>How the three apps talk to each other</figcaption></figure>`,
+tboi:`<figure class="viz"><svg viewBox="0 0 600 230" role="img" aria-label="Diagram: photo, shrunk to 64 by 64 pixels, turned into a binary hash, compared by Hamming distance">
+<rect class="k" x="16" y="50" width="120" height="120" rx="14"/><circle cx="76" cy="104" r="30" fill="#e25a5f"/><path d="M60 96 q16 -14 32 0" stroke="#fff" stroke-width="5" fill="none"/>
+<text x="76" y="200" text-anchor="middle" font-size="18">Photo</text>
+<path class="ar" d="M142 110 H172"/>
+<g transform="translate(180 50)">${Array.from({length:64},(_,i)=>`<rect x="${(i%8)*15}" y="${Math.floor(i/8)*15}" width="14" height="14" fill="${[2,3,4,5,9,10,13,14,17,22,25,30,33,38,41,42,45,46,50,51,52,53].includes(i)?'#e25a5f':'#2a3470'}"/>`).join('')}</g>
+<text x="240" y="200" text-anchor="middle" font-size="18">64×64 pixels</text>
+<path class="ar" d="M308 110 H338"/>
+<text class="s" x="344" y="96" font-size="18" font-family="monospace">0011 1100</text><text class="s" x="344" y="118" font-size="18" font-family="monospace">0110 0110</text><text class="s" x="344" y="140" font-size="18" font-family="monospace">1001 1001…</text>
+<text x="390" y="200" text-anchor="middle" font-size="18">Binary hash</text>
+<path class="ar" d="M462 110 H478"/>
+${box(482,62,110,96,'Match','Hamming')}
+<text x="537" y="200" text-anchor="middle" font-size="18">Closest item</text>
+</svg><figcaption>How a photo becomes an item match, all on the phone</figcaption></figure>`,
+miscrits:`<figure class="viz"><svg viewBox="0 0 600 230" role="img" aria-label="Diagram: the bot loop of reading the screen, finding a target, clicking, and checking the result">
+${box(30,24,170,74,'Read screen','screenshot')}${box(400,24,170,74,'Find target','image match')}${box(400,134,170,74,'Act','mouse input')}${box(30,134,170,74,'Check result','win, evolve, next')}
+<path class="ar" d="M206 61 H394"/><path class="ar" d="M485 102 V128"/><path class="ar" d="M394 171 H206"/><path class="ar" d="M115 128 V102"/>
+<text class="s" x="300" y="122" text-anchor="middle" font-size="18">runs on its own, battle after battle</text>
+</svg><figcaption>The bot's main loop</figcaption></figure>`,
+es:`<figure class="viz pair"><img src="img/es-tree.png" alt="Decision tree drawn by the app, splitting on the attribute growling" width="519" height="324" loading="lazy"><img src="img/es-oner.png" alt="OneR analysis output listing errors per attribute and the generated rules" width="694" height="414" loading="lazy"><figcaption>Real screenshots: a decision tree, and OneR's step-by-step output (the app's text is in Bulgarian)</figcaption></figure>`
+};
+
+const missions=[
+{t:'ParenSight',v:viz.parensight,s:'Parental control system · 3 apps',c:['#ff6b4a','#c7442c','#f2c96b'],
+one:'A parent dashboard that can see and control a child\'s Windows PC from anywhere.',
+b:[['How it works','A C# agent on the child PC registers with a pairing code, sends heartbeats and polls the server for commands. The parent sends commands from a React web app.'],
+['What it does','Lock, wake, restart or shut down the PC, send an on-screen message, take a screenshot, list running apps, block websites and keep an activity log.'],
+['Back end','Flask API on PostgreSQL with bcrypt passwords and JWT sessions for parents, a separate key for agents, and device ownership checks. Deployed on Render.']],
+tags:['C# / .NET 9','Python','Flask','PostgreSQL','React','JWT'],
+links:[]},
+{t:'TBOI Companion',v:viz.tboi,s:'Mobile app',c:['#e25a5f','#8f1f3a'],
+one:'Snap a photo of an item from The Binding of Isaac and the app tells you what it is.',
+b:[['The problem','The game has hundreds of items with no in-game descriptions, so players constantly look them up mid-run.'],
+['How it works','The photo is resized to 64×64 and turned into a binary hash from pixel brightness, then matched against pre-computed hashes with Hamming distance.'],
+['Details','Searchable item library with icons and descriptions, stored in SQLite so everything works offline.']],
+tags:['Dart','Flutter','SQLite','Image hashing'],
+links:[['Source','https://github.com/krasi318/tboi_companion_app']]},
+{t:'Miscrits Auto-Leveler',v:viz.miscrits,s:'Computer vision bot · private repo',c:['#f2c96b','#d08b2c'],
+one:'A bot that plays Miscrits for you: it fights, levels up and evolves creatures with no manual input.',
+b:[['How it works','Image recognition finds game elements on screen, simulated mouse input acts like a player, and a loop runs battles one after another.'],
+['What it handles','Starting and winning fights, collecting gold, evolving Miscrits when they qualify, and the transitions between battles.'],
+['Next up','Perceptual hashing for sturdier detection, smarter ability choice, support for more resolutions and a stats overlay.']],
+tags:['Python','Computer vision','Input automation'],
+links:[]},
+{t:'Expert Systems Solver',v:viz.es,s:'Desktop app · university course',c:['#7d8cff','#3b4fd8','#3fd0c0'],
+one:'A desktop tool that solves Expert Systems coursework step by step.',
+b:[['Why','Built to check and speed up exercises from my Expert Systems course.'],
+['What it solves','OneR, Naive Bayes, entropy and information gain, the root of a decision tree and the whole tree (beta), all from a table you enter.'],
+['Details','Each topic opens its own window in a tkinter interface, with a help section explaining the workflow.']],
+tags:['Python','tkinter','Machine learning basics'],
+links:[['Source','https://github.com/krasi318/Expert-Systems']]}
+];
+
+document.getElementById('cards').innerHTML=missions.map(m=>`<article class="card">
+${m.v||''}
+<div class="top">${planet(m.c[0],m.c[1],m.c[2])}<div><h3>${esc(m.t)}</h3><small>${esc(m.s)}</small></div></div>
+<p class="one">${esc(m.one)}</p>
+<dl>${m.b.map(([d,v])=>`<dt>${esc(d)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+<ul class="tags">${m.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<div class="links">${m.links.length?m.links.map(([l,u],i)=>`<a class="${i?'alt':''}" href="${esc(u)}">${esc(l)}</a>`).join(''):'<span>Code available on request</span>'}</div>
+</article>`).join('');
+
+const side=[
+['SteamPricesTracker','Tracks Steam community market prices over time and charts the history.','Java','SteamPricesTracker'],
+['Static Chef','Recipe community site where people post recipes with photos.','PHP · JavaScript','static-chef'],
+['Diploma project','Cooking website I presented and defended as my final school exam.','PHP · CSS','diploma-rabota'],
+['Liar\'s Dice','The bluffing dice game, playable in Python.','Python','LiarsDiceGame']];
+document.getElementById('side').innerHTML=side.map(([n,d,t,r])=>`<a href="https://github.com/krasi318/${r}"><b>${esc(n)}</b><span>${esc(d)}</span><i>${esc(t)}</i></a>`).join('');
+
+const stack=[['Languages',['Java','Python','C#','JavaScript','Dart','PHP','SQL']],
+['Frameworks',['Spring Boot','Fabric (Minecraft)','Flask','React','Flutter','.NET','Thymeleaf','tkinter']],
+['Data and tools',['PostgreSQL','MySQL','SQLite','Git','Gradle','Maven','Render']]];
+document.getElementById('stack').innerHTML=stack.map(([h,l])=>`<div><h3>${h}</h3><ul class="tags">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* starfield */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,stars=[];
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+stars=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1}));if(still)draw(0)};
+const draw=dy=>{cx.clearRect(0,0,W,H);for(const s of stars){s.y+=dy*s.z;if(s.y>H){s.y=0;s.x=Math.random()*W}
+cx.globalAlpha=.35+s.z*.65;cx.fillStyle=s.z>.8?'#f2c96b':'#ffffff';cx.fillRect(s.x,s.y,s.z*2,s.z*2)}cx.globalAlpha=1};
+addEventListener('resize',size);size();
+if(!still){const loop=()=>{draw(.6);requestAnimationFrame(loop)};loop()}
+
+/* the ship: aim, fire, and cook the chicken */
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const svg=$('scene'),shots=$('shots'),aim=$('aim'),hen=$('hen'),leg=$('leg'),fx=$('fx'),steam=$('steam');
+const SX=150,SY=360,HX=487,HY=100;
+let ang=-24,state='alive',respawn;
+const el=(tag,attrs)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);return n};
+const setAng=a=>{ang=a;aim.setAttribute('transform',`translate(${SX} ${SY}) rotate(${a})`)};
+const turn=to=>new Promise(res=>{
+  if(still){setAng(to);return res()}
+  const from=ang,t0=performance.now(),dur=260;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-(1-k)**3;setAng(from+(to-from)*e);k<1?requestAnimationFrame(step):res()};
+  requestAnimationFrame(step)});
+const nose=()=>{const r=ang*Math.PI/180;return[SX+70*Math.cos(r),SY+70*Math.sin(r)]};
+const fire=(tx,ty)=>new Promise(res=>{
+  const[sx,sy]=nose(),a=Math.atan2(ty-sy,tx-sx),d=Math.hypot(tx-sx,ty-sy);
+  const l=el('line',{x1:sx,y1:sy,x2:sx+Math.cos(a)*34,y2:sy+Math.sin(a)*34,stroke:'#ff6b4a','stroke-width':5,'stroke-linecap':'round'});
+  shots.appendChild(l);
+  if(still){setTimeout(()=>{l.remove();res()},120);return}
+  l.animate([{transform:'translate(0,0)'},{transform:`translate(${Math.cos(a)*(d-30)}px,${Math.sin(a)*(d-30)}px)`}],{duration:Math.max(220,d*1.1),easing:'linear'}).onfinish=()=>{l.remove();res()};
+});
+const aimAt=(x,y)=>{const[sx,sy]=[SX,SY];return Math.atan2(y-sy,x-sx)*180/Math.PI};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+const burst=()=>{
+  const ring=el('circle',{cx:2,cy:6,r:6,fill:'none',stroke:'#ffd27a','stroke-width':6});fx.appendChild(ring);
+  ring.animate([{transform:'scale(1)',opacity:1},{transform:'scale(7)',opacity:0}],{duration:420,easing:'ease-out'}).onfinish=()=>ring.remove();
+  ring.style.transformBox='fill-box';ring.style.transformOrigin='center';
+  for(let i=0;i<12;i++){
+    const f=el('ellipse',{cx:2,cy:6,rx:7,ry:3.2,fill:i%3?'#ffffff':'#ffd9b0'});fx.appendChild(f);
+    const a=Math.random()*Math.PI*2,d=40+Math.random()*50,r=Math.random()*540-270;
+    f.style.transformBox='fill-box';f.style.transformOrigin='center';
+    f.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+30}px) rotate(${r}deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>f.remove();
+  }
+};
+const puff=()=>[...steam.children].forEach((p,i)=>p.animate([{transform:'translateY(4px) scaleY(.6)',opacity:0},{opacity:.85,offset:.3},{transform:'translateY(-14px) scaleY(1.1)',opacity:0}],{duration:1500,delay:i*380,iterations:4,easing:'ease-out'}));
+const show=(n,on)=>{n.setAttribute('pointer-events',on?'auto':'none');n.setAttribute('tabindex',on?'0':'-1')};
+
+const cook=async()=>{
+  if(state!=='alive')return;state='busy';
+  await turn(aimAt(HX,HY));
+  const hit=fire(HX,HY);setTimeout(()=>fire(HX+8,HY-6),110);setTimeout(()=>fire(HX-6,HY+8),220);
+  await hit;
+  show(hen,false);
+  if(still){hen.style.opacity=0;leg.style.opacity=1}
+  else{
+    burst();
+    hen.animate([{transform:'scale(1) rotate(0)',opacity:1},{transform:'scale(1.18) rotate(-10deg)',opacity:1,offset:.3},{transform:'scale(.15) rotate(50deg)',opacity:0}],{duration:520,easing:'ease-in',fill:'forwards'});
+    await wait(260);
+    leg.animate([{transform:'scale(.2) rotate(-70deg)',opacity:0},{transform:'scale(1.15) rotate(8deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(0)',opacity:1}],{duration:760,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+    await wait(500);puff();
+  }
+  show(leg,true);state='cooked';
+  turn(-24);
+  respawn=setTimeout(revive,9000);
+};
+const revive=async()=>{
+  if(state!=='cooked')return;state='busy';clearTimeout(respawn);show(leg,false);
+  if(still){leg.style.opacity=0;hen.style.opacity=1}
+  else{
+    leg.getAnimations().forEach(a=>a.cancel());leg.style.opacity=1;
+    await leg.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.4) translateY(-30px)',opacity:0}],{duration:400,easing:'ease-in',fill:'forwards'}).finished;
+    leg.getAnimations().forEach(a=>a.cancel());leg.style.opacity=0;
+    hen.getAnimations().filter(a=>!(a instanceof CSSAnimation)).forEach(a=>a.cancel());
+    await hen.animate([{transform:'translate(180px,-40px) rotate(20deg)',opacity:0},{transform:'translate(0,0) rotate(0)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'}).finished;
+  }
+  show(hen,true);state='alive';
+};
+const act=fn=>e=>{e.stopPropagation();if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}fn()};
+hen.addEventListener('click',act(cook));hen.addEventListener('keydown',act(cook));
+leg.addEventListener('click',act(revive));leg.addEventListener('keydown',act(revive));
+
+svg.addEventListener('click',async e=>{
+  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const t=p.matrixTransform(svg.getScreenCTM().inverse());
+  if(state==='busy')return;
+  await turn(aimAt(t.x,t.y));await fire(t.x,t.y);
+  if(state!=='busy')turn(-24);
+});
+}
+</script>
+</body>
+</html>
