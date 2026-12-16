@@ -38,7 +38,7 @@ nav a:hover{color:var(--sand)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn:hover{filter:brightness(1.1)}
 .hint{font-size:14px;color:var(--mute);margin-top:22px}
-.scene{width:100%;height:auto;display:block;cursor:crosshair}
+.scene{width:100%;height:auto;display:block}
 
 .feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);margin-bottom:28px}
 .shots{display:grid;gap:12px;align-content:start}
@@ -276,10 +276,11 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 <section class="band" id="contact"><div class="wrap contact">
 <div>
 <h2>Open a channel</h2>
-<p>Have a role, a project or an idea? The fastest way to reach me right now is through GitHub.</p>
+<p>Have a role, a project or an idea? Find me on GitHub or LinkedIn.</p>
 </div>
 <div class="btns">
-<a class="btn" href="https://github.com/krasi318">github.com/krasi318</a>
+<a class="btn" href="https://www.linkedin.com/in/krasimir-grigorov-53b97a366">LinkedIn</a>
+<a class="btn ghost" href="https://github.com/krasi318">GitHub</a>
 </div>
 </div></section>
 </main>
@@ -341,7 +342,7 @@ b:[['How it works','Image recognition finds game elements on screen, simulated m
 ['What it handles','Starting and winning fights, collecting gold, evolving Miscrits when they qualify, and the transitions between battles.'],
 ['Next up','Perceptual hashing for sturdier detection, smarter ability choice, support for more resolutions and a stats overlay.']],
 tags:['Python','Computer vision','Input automation'],
-links:[]},
+links:[['Video showcase','https://www.youtube.com/watch?v=xUFHMTdGRmY']],note:'Code available on request'},
 {t:'Expert Systems Solver',v:viz.es,s:'Desktop app · university course',c:['#7d8cff','#3b4fd8','#3fd0c0'],
 one:'A desktop tool that solves Expert Systems coursework step by step.',
 b:[['Why','Built to check and speed up exercises from my Expert Systems course.'],
@@ -357,7 +358,7 @@ ${m.v||''}
 <p class="one">${esc(m.one)}</p>
 <dl>${m.b.map(([d,v])=>`<dt>${esc(d)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 <ul class="tags">${m.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-<div class="links">${m.links.length?m.links.map(([l,u],i)=>`<a class="${i?'alt':''}" href="${esc(u)}">${esc(l)}</a>`).join(''):'<span>Code available on request</span>'}</div>
+<div class="links">${m.links.map(([l,u],i)=>`<a class="${i?'alt':''}" href="${esc(u)}">${esc(l)}</a>`).join('')}${m.note||!m.links.length?`<span>${esc(m.note||'Code available on request')}</span>`:''}</div>
 </article>`).join('');
 
 const side=[
@@ -454,12 +455,7 @@ const act=fn=>e=>{e.stopPropagation();if(e.type==='keydown'){if(e.key!=='Enter'&
 hen.addEventListener('click',act(cook));hen.addEventListener('keydown',act(cook));
 leg.addEventListener('click',act(revive));leg.addEventListener('keydown',act(revive));
 
-svg.addEventListener('click',async e=>{
-  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const t=p.matrixTransform(svg.getScreenCTM().inverse());
-  if(state==='busy')return;
-  await turn(aimAt(t.x,t.y));await fire(t.x,t.y);
-  if(state!=='busy')turn(-24);
-});
+
 }
 </script>
 </body>
